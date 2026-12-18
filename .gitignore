@@ -1,0 +1,18 @@
+# Secrets: API keys stay on the Pi only (see .env.example for the template)
+.env
+.env.*
+!.env.example
+
+# Python virtual environment and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local backups (may contain copies of .env)
+backups/
+
+# Private: face photos and camera captures never go to GitHub
+data/faces/**
+!data/faces/README.md
+data/captures/**

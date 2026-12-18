@@ -1,0 +1,16 @@
+# MAX ROBO hub: ESP32 link, camera, face ID, website (port 8000).
+# User service (needs no root). Install: see docs/SETUP.md, step 8.
+[Unit]
+Description=MAX ROBO hub (ESP32 link, camera, face ID, website)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=%h/max-robo
+ExecStart=%h/max-robo/.venv/bin/python max_v2/robot_hub.py
+Environment=PYTHONUNBUFFERED=1
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target

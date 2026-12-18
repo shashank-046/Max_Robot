@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MAX ROBO Control</title>
+<link rel="stylesheet" href="/static/style.css">
+<script type="importmap">
+{ "imports": { "three": "/static/vendor/three.module.min.js",
+               "three/addons/": "/static/vendor/addons/" } }
+</script>
+</head>
+<body>
+<header>
+  <h1>🤖 MAX ROBO</h1>
+  <span id="modeBadge" class="badge">…</span>
+  <span id="linkBadge" class="badge">connecting…</span>
+  <span id="transportBadge" class="badge" title="How the Pi reaches the ESP32">–</span>
+  <span class="spacer"></span>
+  <a href="/face" target="_blank" class="badge" style="text-decoration:none;color:inherit">Open face screen ↗</a>
+</header>
+
+<main>
+  <!-- Face -->
+  <section class="panel span-5">
+    <h2>Max's screen <span class="right small" id="exprName"></span></h2>
+    <div class="robot-screen"><div id="face"></div></div>
+    <div class="expr-buttons" id="exprButtons"></div>
+    <p class="muted small" style="margin:8px 0 0">Click an expression to preview it for 5 s. The voice assistant sets these automatically: listening, thinking, speaking, sad when it can't move, love when it sees you.</p>
+  </section>
+
+  <!-- Camera -->
+  <section class="panel span-7">
+    <h2>What Max sees <span class="right small" id="camStatus"></span></h2>
+    <div class="cam-wrap">
+      <img id="cam" alt="Live camera image from the robot">
+      <canvas id="camOverlay"></canvas>
+    </div>
+    <div class="face-tags" id="faceTags"></div>
+    <div class="row" style="margin-top:10px">
+      <label class="badge" style="cursor:pointer">📷 Upload test photo
+        <input type="file" id="testPhoto" accept="image/*" hidden></label>
+      <button id="liveCam">Back to live camera</button>
+      <button id="snap">Save snapshot</button>
+      <span class="spacer" style="flex:1"></span>
+      <input type="text" id="enrollName" size="10" placeholder="Your name">
+      <button id="enroll" class="primary">Teach my face</button>
+    </div>
+    <p class="muted small" id="peopleLine" style="margin:8px 0 0"></p>
+  </section>
+
+  <!-- Map + drive -->
+  <section class="panel span-7">
+    <h2>Virtual robot <span class="right small" id="poseLine"></span></h2>
+    <div class="row small" style="margin-bottom:8px">
+      <div class="tabs" id="viewTabs">
+        <button data-view="3d" class="current">3D</button>
+        <button data-view="2d">Map</button>
+      </div>
+      <label id="followWrap"><input type="checkbox" id="follow3d" checked> follow robot</label>
+      <button id="topView" style="padding:4px 9px">Top view</button>
+      <button id="resetView" style="padding:4px 9px">Reset view</button>
+      <span class="muted">drag = rotate · scroll = zoom · right-drag = pan</span>
+    </div>
+    <div class="sim3d-wrap" id="sim3dWrap"><div id="sim3d"></div></div>
+    <div class="map-wrap" id="mapWrap" hidden><canvas id="map" width="900" height="560"></canvas></div>
+    <div class="drive-wrap">
+      <div class="drive">
+        <span></span><button id="btnF" title="Forward (↑ / W)">⬆</button><span></span>
+        <button id="btnL" title="Turn left (← / A)">↺</button>
+        <button id="btnStop" class="danger stopbtn" title="Stop (Space)">■</button>
+        <button id="btnR" title="Turn right (→ / D)">↻</button>
+      </div>
+      <button id="btnB" title="Backward (↓ / S)" style="height:48px">⬇ Back</button>
+      <div>
+        <div class="row small"><span class="muted">Distance</span>
+          <select id="dist"><option>0.25</option><option>0.5</option><option selected>1</option><option>2</option><option>3</option></select> m
+          <span class="muted" style="margin-left:8px">Turn</span>
+          <select id="deg"><option>45</option><option selected>90</option><option>180</option><option>360</option></select>°
+        </div>
+        <div style="margin-top:8px;min-width:240px">
+          <div class="small muted" id="moveLine">Idle</div>
+          <div class="progress"><div id="moveProg"></div></div>
+        </div>
+      </div>
+    </div>
+    <p class="muted small" id="mapHint" style="margin:8px 0 0">Keys: ↑ ↓ ← → or W A S D, Space = stop.</p>
+  </section>
+
+  <!-- ESP32 board -->
+  <section class="panel span-5">
+    <h2>ESP32 body <span class="right small" id="espLine"></span></h2>
+    <div class="leds" id="leds"></div>
+    <p class="muted small" style="margin:6px 0 0">Click an LED to toggle it manually (test wiring). The next voice state resets it.</p>
+
+    <div class="section">
+      <div class="small muted" style="margin-bottom:6px">Boot self-test</div>
+      <div class="chips" id="selftest"></div>
+    </div>
+
+    <div class="section">
+      <div class="gauge"><div class="row small"><b>Front ultrasonic</b><span class="spacer" style="flex:1"></span><span id="frontVal" class="mono">–</span></div>
+        <div class="bar"><div class="fill" id="frontFill"></div><div class="limit" id="frontLimit"></div></div></div>
+      <div class="gauge"><div class="row small"><b>Rear ultrasonic</b><span class="spacer" style="flex:1"></span><span id="rearVal" class="mono">–</span></div>
+        <div class="bar"><div class="fill" id="rearFill"></div><div class="limit" id="rearLimit"></div></div></div>
+      <div class="tilt-row">
+        <div class="small"><div class="muted">Pitch</div>
+          <svg viewBox="0 0 110 70"><line x1="0" y1="60" x2="110" y2="60" stroke="#3a4152" stroke-width="2"/>
+            <g id="pitchBot"><rect x="30" y="30" width="50" height="22" rx="5" fill="#94a3b8"/><rect x="72" y="22" width="6" height="14" fill="#e2e8f0"/><circle cx="40" cy="54" r="7" fill="#1e293b" stroke="#64748b"/><circle cx="70" cy="54" r="7" fill="#1e293b" stroke="#64748b"/></g></svg>
+          <div class="mono" id="pitchVal">–</div></div>
+        <div class="small"><div class="muted">Roll</div>
+          <svg viewBox="0 0 110 70"><line x1="0" y1="60" x2="110" y2="60" stroke="#3a4152" stroke-width="2"/>
+            <g id="rollBot"><rect x="30" y="26" width="50" height="26" rx="5" fill="#94a3b8"/><rect x="40" y="30" width="30" height="16" rx="3" fill="#fff"/><rect x="26" y="44" width="8" height="16" rx="2" fill="#1e293b"/><rect x="76" y="44" width="8" height="16" rx="2" fill="#1e293b"/></g></svg>
+          <div class="mono" id="rollVal">–</div></div>
+        <div id="tippedBadge"></div>
+      </div>
+    </div>
+
+    <div class="section kv small" id="statusKv"></div>
+  </section>
+
+  <!-- Simulator -->
+  <section class="panel span-4" id="simPanel">
+    <h2>Simulator <span class="right small muted">inject faults</span></h2>
+    <div class="ctrl"><label>Front distance</label><input type="range" id="simFront" min="0" max="200" value="100"><span class="mono small" id="simFrontV">auto</span></div>
+    <div class="row small" style="margin:-4px 0 10px 118px"><button id="simFrontAuto">Auto (room)</button><button id="simFrontNone">No echo</button></div>
+    <div class="ctrl"><label>Rear distance</label><input type="range" id="simRear" min="0" max="200" value="100"><span class="mono small" id="simRearV">auto</span></div>
+    <div class="row small" style="margin:-4px 0 10px 118px"><button id="simRearAuto">Auto (room)</button><button id="simRearNone">No echo</button></div>
+    <div class="ctrl"><label>Pitch</label><input type="range" id="simPitch" min="-90" max="90" value="0"><span class="mono small" id="simPitchV">0°</span></div>
+    <div class="ctrl"><label>Roll</label><input type="range" id="simRoll" min="-90" max="90" value="0"><span class="mono small" id="simRollV">0°</span></div>
+    <div class="row" style="margin-bottom:10px"><button id="simTip">Tip over</button><button id="simLevel">Set level</button></div>
+    <div class="row" style="margin-bottom:10px">
+      <button id="simWifi">Wi-Fi: on</button>
+      <button id="simHttp" title="Break HTTP but keep Wi-Fi: the Pi should fall back to USB serial">HTTP: working</button>
+    </div>
+    <div class="small muted" style="margin-bottom:6px">Self-test parts (click to make one fail)</div>
+    <div class="chips" id="simSelftest"></div>
+    <div class="row section">
+      <button id="simReset">Reset position</button>
+      <button id="simClear">Clear obstacles</button>
+    </div>
+    <p class="muted small" style="margin:8px 0 0">Click on the map to drop an obstacle.</p>
+  </section>
+
+  <!-- Events -->
+  <section class="panel span-4">
+    <h2>Events <span class="right small muted">newest first</span></h2>
+    <div class="log" id="events"></div>
+  </section>
+
+  <!-- Conversation + memory -->
+  <section class="panel span-4">
+    <h2>Conversation</h2>
+    <div class="chat" id="chat"><div class="bubble system">Start the voice assistant to see the conversation here.</div></div>
+    <div class="section">
+      <div class="small muted" style="margin-bottom:4px">What Max remembers <button id="memRefresh" class="small" style="padding:2px 8px;margin-left:6px">refresh</button></div>
+      <ul class="facts small" id="facts"></ul>
+      <div class="small muted" id="summary"></div>
+    </div>
+  </section>
+  <!-- Logs -->
+  <section class="panel span-12" id="logsPanel">
+    <h2>Logs <span class="right small muted" id="logPath"></span></h2>
+    <div class="row" style="margin-bottom:10px">
+      <div class="tabs" id="logTabs">
+        <button data-log="hub" class="current">Hub</button>
+        <button data-log="voice">Voice</button>
+        <button data-log="mcp">Robot tools</button>
+        <button data-log="timing">Timing</button>
+      </div>
+      <input type="text" id="logFilter" placeholder="filter… (e.g. error, obstacle)" size="24">
+      <label class="small"><input type="checkbox" id="logErrors"> errors &amp; warnings only</label>
+      <label class="small"><input type="checkbox" id="logFollow" checked> follow</label>
+      <span class="spacer" style="flex:1"></span>
+      <button id="logPause">Pause</button>
+    </div>
+    <div id="logBox" class="logbox mono"></div>
+  </section>
+</main>
+
+<script src="/static/face.js"></script>
+<script src="/static/app.js"></script>
+<script type="module" src="/static/sim3d.js"></script>
+</body>
+</html>

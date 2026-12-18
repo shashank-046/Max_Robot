@@ -1,0 +1,18 @@
+# MAX ROBO v2 - versions installed and working on Pi 4, Python 3.13.5, aarch64 (2026-11-30)
+sounddevice==0.5.6
+numpy==2.5.5
+requests==2.34.2
+python-dotenv==1.2.4
+openai==3.57.0
+piper-tts==1.8.0
+onnxruntime==1.32.0
+vosk==0.3.45
+pyserial==3.5
+mcp==2.3.0
+opencv-python-headless==5.1.0.95   # face recognition (YuNet + SFace)
+starlette==1.10.0                  # website (installed with mcp)
+uvicorn==0.55.0
+
+# tests only
+pytest==9.2.0
+pytest-timeout==2.4.0

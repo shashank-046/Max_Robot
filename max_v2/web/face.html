@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Max</title>
+<link rel="stylesheet" href="/static/style.css">
+<style>
+  html, body { height: 100%; margin: 0; background: #fff; overflow: hidden; cursor: none; }
+  #face { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  #face .maxface { width: 100vw; height: 100vh; border-radius: 0; }
+  #hint { position: fixed; bottom: 8px; right: 12px; font: 12px system-ui; color: #bbb; }
+  #off { position: fixed; top: 8px; left: 12px; font: 12px system-ui; color: #e11d48; }
+</style>
+</head>
+<body>
+<div id="face"></div>
+<div id="hint">tap for full screen</div>
+<div id="off" hidden>hub offline</div>
+<script src="/static/face.js"></script>
+<script>
+  // Full-screen face for the robot's own display. On the robot's Pi:
+  //   chromium --kiosk --noerrdialogs http://localhost:8000/face
+  const face = new MaxFace(document.getElementById("face"));
+  document.body.addEventListener("click", () => {
+    document.documentElement.requestFullscreen?.().catch(() => {});
+    document.getElementById("hint").hidden = true;
+  });
+  setTimeout(() => { document.getElementById("hint").hidden = true; }, 6000);
+  function connect() {
+    const es = new EventSource("/api/stream");
+    es.onmessage = (m) => {
+      const s = JSON.parse(m.data);
+      face.set(s.expression);
+      face.look(s.gaze.x, s.gaze.y);
+      document.getElementById("off").hidden = true;
+    };
+    es.onerror = () => { document.getElementById("off").hidden = false; };
+  }
+  if (document.readyState === "complete") connect(); else window.addEventListener("load", connect);
+</script>
+</body>
+</html>

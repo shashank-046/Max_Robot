@@ -1,0 +1,512 @@
+2026-11-30 16:28:06 [esp_link] INFO Serial: opened /dev/pts/0
+2026-11-30 16:28:06 [camera] INFO Camera connected: http://192.168.1.32:8080/stream.mjpg
+2026-11-30 16:28:07 [face_id] INFO Face ID: 1 photo(s) of 1 people loaded
+2026-11-30 16:28:07 [hub] INFO event hub_started {'mode': 'sim'}
+2026-11-30 16:28:07 [hub] INFO event esp_online {'detail': ''}
+2026-11-30 16:28:07 [hub] INFO event boot {'esp_id': 1, 't_ms': 2, 'fw': 'mock-2.0.0'}
+2026-11-30 16:28:07 [hub] INFO event selftest {'esp_id': 2, 't_ms': 2, 'passed': True, 'wifi': True, 'usb': True, 'bt': True, 'us_front': True, 'us_rear': True, 'tilt': True}
+2026-11-30 16:28:47 [hub] INFO event move_start {'action': 'forward', 'planned_ms': 4000}
+2026-11-30 16:28:51 [hub] INFO event move_end {'result': 'done', 'action': 'forward', 'error': None}
+2026-11-30 16:28:51 [hub] INFO event move_end {'esp_id': 3, 't_ms': 44981, 'move_id': 1, 'action': 'forward', 'reason': 'done', 'planned_ms': 4000, 'elapsed_ms': 4000}
+2026-11-30 16:28:51 [hub] INFO event move_start {'action': 'forward', 'planned_ms': 4000}
+2026-11-30 16:28:54 [hub] INFO event move_end {'esp_id': 4, 't_ms': 47833, 'move_id': 2, 'action': 'forward', 'reason': 'obstacle', 'planned_ms': 4000, 'elapsed_ms': 2737}
+2026-11-30 16:28:54 [hub] INFO event obstacle {'esp_id': 5, 't_ms': 47833, 'move_id': 2, 'dir': 'front', 'cm': 19.2}
+2026-11-30 16:28:54 [hub] INFO event move_end {'result': 'obstacle', 'action': 'forward', 'error': None}
+2026-11-30 16:32:00 [camera] WARNING Camera stream dropped: ReadTimeoutError: HTTPConnectionPool(host='192.168.1.32', port=8080): Read timed out.
+2026-11-30 16:32:13 [camera] INFO Camera connected: http://192.168.1.32:8080/stream.mjpg
+2026-11-30 16:34:47 [camera] WARNING Camera stream dropped: ProtocolError: ("Connection broken: ConnectionResetError(104, 'Connection reset by peer')", ConnectionResetError(104, 'Connection reset by peer'))
+2026-11-30 16:34:48 [hub] INFO event face_seen {'name': 'Rinku', 'similarity': 0.37}
+2026-11-30 16:35:04 [hub] INFO event move_refused {'error': 'obstacle', 'say': "I can't go that way, something is in front of me."}
+2026-11-30 16:35:04 [hub] INFO event move_end {'result': 'refused', 'action': None, 'error': 'obstacle'}
+2026-11-30 16:35:11 [camera] INFO Camera connected: http://192.168.1.32:8080/stream.mjpg
+2026-11-30 16:36:04 [hub] INFO event move_start {'action': 'backward', 'planned_ms': 4000}
+2026-11-30 16:36:08 [hub] INFO event move_end {'esp_id': 6, 't_ms': 481740, 'move_id': 3, 'action': 'backward', 'reason': 'done', 'planned_ms': 4000, 'elapsed_ms': 4000}
+2026-11-30 16:36:08 [hub] INFO event move_end {'result': 'done', 'action': 'backward', 'error': None}
+2026-11-30 16:39:23 [hub] INFO event capture {'path': '/home/rinku/max-robo/data/captures/2026-11-30/max_20261130_163923.jpg'}
+2026-11-30 16:39:56 [hub] INFO event stop {'ok': True}
+2026-11-30 16:40:03 [hub] INFO event stop {'ok': True}
+2026-11-30 16:40:17 [camera] WARNING Camera stream dropped: ProtocolError: ("Connection broken: ConnectionResetError(104, 'Connection reset by peer')", ConnectionResetError(104, 'Connection reset by peer'))
+2026-11-30 16:42:19 [esp_link] INFO Serial: opened /dev/pts/0
+2026-11-30 16:42:21 [face_id] INFO Face ID: 1 photo(s) of 1 people loaded
+2026-11-30 16:42:21 [hub] INFO event hub_started {'mode': 'sim'}
+2026-11-30 16:42:21 [hub] INFO event esp_online {'detail': ''}
+2026-11-30 16:42:21 [hub] INFO event boot {'esp_id': 1, 't_ms': 3, 'fw': 'mock-2.0.0'}
+2026-11-30 16:42:21 [hub] INFO event selftest {'esp_id': 2, 't_ms': 3, 'passed': True, 'wifi': True, 'usb': True, 'bt': True, 'us_front': True, 'us_rear': True, 'tilt': True}
+2026-11-30 16:42:36 [hub] INFO event face_seen {'name': 'Rinku', 'similarity': 0.987}
+2026-11-30 16:43:25 [hub] INFO event stop {'ok': True}
+2026-11-30 16:43:25 [hub] INFO event stop {'ok': True}
+2026-11-30 17:32:07 [esp_link] WARNING ESP32 link: 3 HTTP failures - switching to USB serial
+2026-11-30 17:32:09 [esp_link] WARNING ESP32 link: HTTP works again - back to HTTP
+2026-11-30 17:32:11 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-11-30 17:32:20 [esp_link] WARNING Serial write failed: Write timeout - will reopen
+2026-11-30 17:32:22 [esp_link] WARNING Serial read failed: read failed: [Errno 9] Bad file descriptor - will reopen
+2026-11-30 17:32:31 [esp_link] WARNING ESP32 link: 3 HTTP failures - switching to USB serial
+2026-11-30 17:32:33 [esp_link] INFO Serial: opened /dev/pts/0
+2026-11-30 17:32:36 [esp_link] WARNING ESP32 link: HTTP works again - back to HTTP
+2026-11-30 17:32:47 [esp_link] WARNING Serial write failed: Write timeout - will reopen
+2026-11-30 17:32:50 [esp_link] WARNING Serial read failed: read failed: [Errno 9] Bad file descriptor - will reopen
+2026-11-30 17:32:58 [esp_link] INFO Serial: opened /dev/pts/0
+2026-11-30 17:33:01 [hub] INFO event esp_online {'detail': ''}
+2026-11-30 17:33:12 [esp_link] WARNING ESP32 link: 3 HTTP failures - switching to USB serial
+2026-11-30 17:33:16 [esp_link] WARNING Serial write failed: Write timeout - will reopen
+2026-11-30 17:33:17 [esp_link] WARNING Serial read failed: 'NoneType' object cannot be interpreted as an integer - will reopen
+2026-11-30 17:33:20 [esp_link] INFO Serial: opened /dev/pts/0
+2026-11-30 17:33:27 [hub] INFO event move_end {'esp_id': 3, 't_ms': 3066488, 'move_id': 1, 'action': 'turn_right', 'reason': 'done', 'planned_ms': 650, 'elapsed_ms': 650}
+2026-11-30 17:33:35 [hub] INFO event move_refused {'error': 'unreachable', 'say': "Sorry, I can't reach my motors right now."}
+2026-11-30 17:33:35 [hub] INFO event esp_offline {'detail': 'no reply over serial or http'}
+2026-11-30 17:33:35 [hub] INFO event move_end {'esp_id': 4, 't_ms': 3075345, 'move_id': 2, 'action': 'turn_right', 'reason': 'done', 'planned_ms': 650, 'elapsed_ms': 650}
+2026-11-30 17:33:37 [hub] INFO event move_end {'result': 'refused', 'action': None, 'error': 'unreachable'}
+2026-11-30 17:33:39 [esp_link] WARNING Serial write failed: Write timeout - will reopen
+2026-11-30 17:33:42 [esp_link] WARNING Serial read failed: read failed: [Errno 9] Bad file descriptor - will reopen
+2026-11-30 17:33:43 [esp_link] WARNING ESP32 link: HTTP works again - back to HTTP
+2026-11-30 17:33:43 [hub] INFO event esp_online {'detail': ''}
+2026-11-30 17:48:31 [esp_link] INFO Serial: opened /dev/pts/1
+2026-11-30 17:48:34 [face_id] INFO Face ID: 1 photo(s) of 1 people loaded
+2026-11-30 17:48:34 [hub] INFO event hub_started {'mode': 'sim'}
+2026-11-30 17:48:34 [hub] INFO event esp_online {'detail': ''}
+2026-11-30 17:48:35 [hub] INFO event boot {'esp_id': 1, 't_ms': 2, 'fw': 'mock-2.0.0'}
+2026-11-30 17:48:35 [hub] INFO event selftest {'esp_id': 2, 't_ms': 2, 'passed': True, 'wifi': True, 'usb': True, 'bt': True, 'us_front': True, 'us_rear': True, 'tilt': True}
+2026-11-30 17:50:01 [hub] INFO event sim_change {'detail': '{"add_box": {"x": 1.9807774479662377, "y": 1.4702155628679723, "size": 0.3}}'}
+2026-11-30 17:50:01 [hub] INFO event sim_change {'detail': '{"add_box": {"x": 1.9807774479662377, "y": 1.4702155628679723, "size": 0.3}}'}
+2026-11-30 17:50:02 [hub] INFO event sim_change {'detail': '{"add_box": {"x": 1.9807774479662377, "y": 1.4702155628679723, "size": 0.3}}'}
+2026-11-30 17:50:02 [hub] INFO event sim_change {'detail': '{"add_box": {"x": 1.9807774479662377, "y": 1.4702155628679723, "size": 0.3}}'}
+2026-11-30 17:50:03 [hub] INFO event sim_change {'detail': '{"add_box": {"x": 1.9807774479662377, "y": 1.4702155628679723, "size": 0.3}}'}
+2026-11-30 17:50:08 [hub] INFO event move_start {'action': 'forward', 'planned_ms': 4000}
+2026-11-30 17:50:10 [hub] INFO event stop {'ok': True}
+2026-11-30 17:50:11 [hub] INFO event move_end {'esp_id': 3, 't_ms': 99085, 'move_id': 1, 'action': 'forward', 'reason': 'stopped', 'planned_ms': 4000, 'elapsed_ms': 2939}
+2026-11-30 17:50:11 [hub] INFO event move_end {'result': 'stopped', 'action': 'forward', 'error': None}
+2026-11-30 17:50:12 [hub] INFO event stop {'ok': True}
+2026-11-30 17:50:27 [hub] INFO event move_start {'action': 'backward', 'planned_ms': 4000}
+2026-11-30 17:50:29 [hub] INFO event stop {'ok': True}
+2026-11-30 17:50:29 [hub] INFO event move_end {'esp_id': 4, 't_ms': 117354, 'move_id': 2, 'action': 'backward', 'reason': 'stopped', 'planned_ms': 4000, 'elapsed_ms': 1900}
+2026-11-30 17:50:29 [hub] INFO event move_end {'result': 'stopped', 'action': 'backward', 'error': None}
+2026-11-30 17:50:30 [hub] INFO event move_start {'action': 'turn_right', 'planned_ms': 650}
+2026-11-30 17:50:31 [hub] INFO event move_end {'esp_id': 5, 't_ms': 119470, 'move_id': 3, 'action': 'turn_right', 'reason': 'done', 'planned_ms': 650, 'elapsed_ms': 650}
+2026-11-30 17:50:31 [hub] INFO event move_end {'result': 'done', 'action': 'turn_right', 'error': None}
+2026-11-30 17:50:31 [hub] INFO event move_start {'action': 'turn_right', 'planned_ms': 650}
+2026-11-30 17:50:32 [hub] INFO event move_end {'esp_id': 6, 't_ms': 120214, 'move_id': 4, 'action': 'turn_right', 'reason': 'done', 'planned_ms': 650, 'elapsed_ms': 650}
+2026-11-30 17:50:32 [hub] INFO event move_end {'result': 'done', 'action': 'turn_right', 'error': None}
+2026-11-30 17:50:33 [hub] INFO event move_start {'action': 'turn_left', 'planned_ms': 650}
+2026-11-30 17:50:34 [hub] INFO event move_end {'esp_id': 7, 't_ms': 122605, 'move_id': 5, 'action': 'turn_left', 'reason': 'done', 'planned_ms': 650, 'elapsed_ms': 650}
+2026-11-30 17:50:34 [hub] INFO event move_end {'result': 'done', 'action': 'turn_left', 'error': None}
+2026-11-30 17:50:36 [hub] INFO event move_start {'action': 'forward', 'planned_ms': 4000}
+2026-11-30 17:50:37 [hub] INFO event stop {'ok': True}
+2026-11-30 17:50:37 [hub] INFO event move_end {'esp_id': 8, 't_ms': 125997, 'move_id': 6, 'action': 'forward', 'reason': 'stopped', 'planned_ms': 4000, 'elapsed_ms': 1278}
+2026-11-30 17:50:38 [hub] INFO event move_end {'result': 'stopped', 'action': 'forward', 'error': None}
+2026-11-30 17:50:39 [hub] INFO event sim_change {'detail': '{"add_box": {"x": 2.190132454817567, "y": 0.7733077329512628, "size": 0.3}}'}
+2026-11-30 17:50:40 [hub] INFO event sim_change {'detail': '{"add_box": {"x": 2.2087912584902853, "y": 0.7529574381896518, "size": 0.3}}'}
+2026-11-30 17:50:41 [hub] INFO event sim_change {'detail': '{"add_box": {"x": 2.2087912584902853, "y": 0.752957438191671, "size": 0.3}}'}
+2026-11-30 17:50:41 [hub] INFO event sim_change {'detail': '{"add_box": {"x": 2.2087912584902853, "y": 0.752957438191685, "size": 0.3}}'}
+2026-11-30 17:50:41 [hub] INFO event sim_change {'detail': '{"add_box": {"x": 2.2087912584902853, "y": 0.7529574381916864, "size": 0.3}}'}
+2026-11-30 17:56:35 [hub] INFO event move_start {'action': 'turn_right', 'planned_ms': 650}
+2026-11-30 17:56:36 [hub] INFO event move_end {'esp_id': 9, 't_ms': 484113, 'move_id': 7, 'action': 'turn_right', 'reason': 'done', 'planned_ms': 650, 'elapsed_ms': 650}
+2026-11-30 17:56:36 [hub] INFO event move_end {'result': 'done', 'action': 'turn_right', 'error': None}
+2026-11-30 17:56:36 [hub] INFO event stop {'ok': True}
+2026-11-30 17:56:38 [hub] INFO event stop {'ok': True}
+2026-11-30 17:56:39 [hub] INFO event move_start {'action': 'turn_right', 'planned_ms': 650}
+2026-11-30 17:56:40 [hub] INFO event move_end {'result': 'done', 'action': 'turn_right', 'error': None}
+2026-11-30 17:56:40 [hub] INFO event move_end {'esp_id': 10, 't_ms': 488423, 'move_id': 8, 'action': 'turn_right', 'reason': 'done', 'planned_ms': 650, 'elapsed_ms': 650}
+2026-11-30 17:56:40 [hub] INFO event stop {'ok': True}
+2026-11-30 17:56:41 [hub] INFO event move_start {'action': 'turn_right', 'planned_ms': 650}
+2026-11-30 17:56:41 [hub] INFO event move_end {'result': 'done', 'action': 'turn_right', 'error': None}
+2026-11-30 17:56:41 [hub] INFO event move_end {'esp_id': 11, 't_ms': 489934, 'move_id': 9, 'action': 'turn_right', 'reason': 'done', 'planned_ms': 650, 'elapsed_ms': 650}
+2026-11-30 17:56:42 [hub] INFO event move_start {'action': 'backward', 'planned_ms': 4000}
+2026-11-30 17:56:46 [hub] INFO event move_end {'esp_id': 12, 't_ms': 494396, 'move_id': 10, 'action': 'backward', 'reason': 'done', 'planned_ms': 4000, 'elapsed_ms': 4000}
+2026-11-30 17:56:46 [hub] INFO event move_end {'result': 'done', 'action': 'backward', 'error': None}
+2026-11-30 17:56:46 [hub] INFO event stop {'ok': True}
+2026-11-30 17:56:47 [hub] INFO event sim_change {'detail': '{"add_box": {"x": 1.7701355788938677, "y": 1.0881340736565324, "size": 0.3}}'}
+2026-11-30 17:56:50 [hub] INFO event move_refused {'error': 'obstacle', 'say': "I can't go that way, something is in front of me."}
+2026-11-30 17:56:50 [hub] INFO event move_end {'result': 'refused', 'action': None, 'error': 'obstacle'}
+2026-11-30 17:56:50 [hub] INFO event move_refused {'error': 'obstacle', 'say': "I can't go that way, something is in front of me."}
+2026-11-30 17:56:50 [hub] INFO event move_end {'result': 'refused', 'action': None, 'error': 'obstacle'}
+2026-11-30 17:56:51 [hub] INFO event move_refused {'error': 'obstacle', 'say': "I can't go that way, something is in front of me."}
+2026-11-30 17:56:51 [hub] INFO event move_end {'result': 'refused', 'action': None, 'error': 'obstacle'}
+2026-11-30 17:56:51 [hub] INFO event move_start {'action': 'turn_left', 'planned_ms': 650}
+2026-11-30 17:56:52 [hub] INFO event move_end {'esp_id': 13, 't_ms': 500737, 'move_id': 11, 'action': 'turn_left', 'reason': 'done', 'planned_ms': 650, 'elapsed_ms': 650}
+2026-11-30 17:56:52 [hub] INFO event move_end {'result': 'done', 'action': 'turn_left', 'error': None}
+2026-11-30 17:56:53 [hub] INFO event move_start {'action': 'forward', 'planned_ms': 4000}
+2026-11-30 17:56:57 [hub] INFO event move_end {'esp_id': 14, 't_ms': 505760, 'move_id': 12, 'action': 'forward', 'reason': 'done', 'planned_ms': 4000, 'elapsed_ms': 4000}
+2026-11-30 17:56:57 [hub] INFO event move_end {'result': 'done', 'action': 'forward', 'error': None}
+2026-11-30 17:56:57 [hub] INFO event stop {'ok': True}
+2026-11-30 17:57:01 [hub] INFO event move_start {'action': 'forward', 'planned_ms': 4000}
+2026-11-30 17:57:03 [hub] INFO event move_end {'result': 'obstacle', 'action': 'forward', 'error': None}
+2026-11-30 17:57:03 [hub] INFO event move_end {'esp_id': 15, 't_ms': 511973, 'move_id': 13, 'action': 'forward', 'reason': 'obstacle', 'planned_ms': 4000, 'elapsed_ms': 2006}
+2026-11-30 17:57:03 [hub] INFO event obstacle {'esp_id': 16, 't_ms': 511973, 'move_id': 13, 'dir': 'front', 'cm': 19.6}
+2026-11-30 17:57:04 [hub] INFO event stop {'ok': True}
+2026-11-30 17:57:07 [hub] INFO event move_start {'action': 'backward', 'planned_ms': 4000}
+2026-11-30 17:57:10 [hub] INFO event move_end {'esp_id': 17, 't_ms': 518943, 'move_id': 14, 'action': 'backward', 'reason': 'stopped', 'planned_ms': 4000, 'elapsed_ms': 3320}
+2026-11-30 17:57:10 [hub] INFO event stop {'ok': True}
+2026-11-30 17:57:11 [hub] INFO event move_end {'result': 'stopped', 'action': 'backward', 'error': None}
+2026-11-30 17:57:11 [hub] INFO event move_start {'action': 'turn_right', 'planned_ms': 650}
+2026-11-30 17:57:11 [hub] INFO event move_end {'esp_id': 18, 't_ms': 519975, 'move_id': 15, 'action': 'turn_right', 'reason': 'done', 'planned_ms': 650, 'elapsed_ms': 650}
+2026-11-30 17:57:11 [hub] INFO event move_end {'result': 'done', 'action': 'turn_right', 'error': None}
+2026-11-30 17:57:12 [hub] INFO event move_start {'action': 'turn_right', 'planned_ms': 650}
+2026-11-30 17:57:13 [hub] INFO event stop {'ok': True}
+2026-11-30 17:57:13 [hub] INFO event move_end {'esp_id': 19, 't_ms': 521510, 'move_id': 16, 'action': 'turn_right', 'reason': 'stopped', 'planned_ms': 650, 'elapsed_ms': 437}
+2026-11-30 17:57:13 [hub] INFO event move_end {'result': 'stopped', 'action': 'turn_right', 'error': None}
+2026-11-30 17:57:14 [hub] INFO event move_start {'action': 'turn_right', 'planned_ms': 650}
+2026-11-30 17:57:14 [hub] INFO event stop {'ok': True}
+2026-11-30 17:57:14 [hub] INFO event move_end {'esp_id': 20, 't_ms': 522588, 'move_id': 17, 'action': 'turn_right', 'reason': 'stopped', 'planned_ms': 650, 'elapsed_ms': 401}
+2026-11-30 17:57:14 [hub] INFO event move_end {'result': 'stopped', 'action': 'turn_right', 'error': None}
+2026-11-30 17:57:16 [hub] INFO event move_start {'action': 'forward', 'planned_ms': 4000}
+2026-11-30 17:57:18 [hub] INFO event stop {'ok': True}
+2026-11-30 17:57:18 [hub] INFO event move_end {'esp_id': 21, 't_ms': 526543, 'move_id': 18, 'action': 'forward', 'reason': 'stopped', 'planned_ms': 4000, 'elapsed_ms': 2370}
+2026-11-30 17:57:18 [hub] INFO event move_end {'result': 'stopped', 'action': 'forward', 'error': None}
+2026-11-30 18:03:31 [hub] INFO event stop {'ok': True}
+2026-11-30 18:03:31 [hub] INFO event stop {'ok': True}
+2026-11-30 18:03:54 [hub] INFO event stop {'ok': True}
+2026-11-30 18:03:54 [hub] INFO event stop {'ok': True}
+2026-11-30 18:08:25 [hub] INFO event sim_change {'detail': '{"add_box": {"x": 0.9147230288475361, "y": 1.359314815837891, "size": 0.3}}'}
+2026-11-30 18:08:26 [hub] INFO event move_start {'action': 'forward', 'planned_ms': 4000}
+2026-11-30 18:08:29 [hub] INFO event stop {'ok': True}
+2026-11-30 18:08:29 [hub] INFO event move_end {'esp_id': 22, 't_ms': 1197134, 'move_id': 19, 'action': 'forward', 'reason': 'stopped', 'planned_ms': 4000, 'elapsed_ms': 2670}
+2026-11-30 18:08:29 [hub] INFO event move_end {'result': 'stopped', 'action': 'forward', 'error': None}
+2026-11-30 18:08:31 [hub] INFO event move_start {'action': 'turn_left', 'planned_ms': 650}
+2026-11-30 18:08:32 [hub] INFO event move_end {'esp_id': 23, 't_ms': 1200250, 'move_id': 20, 'action': 'turn_left', 'reason': 'done', 'planned_ms': 650, 'elapsed_ms': 650}
+2026-11-30 18:08:32 [hub] INFO event move_end {'result': 'done', 'action': 'turn_left', 'error': None}
+2026-11-30 18:08:32 [hub] INFO event move_start {'action': 'turn_left', 'planned_ms': 650}
+2026-11-30 18:08:33 [hub] INFO event move_end {'esp_id': 24, 't_ms': 1201204, 'move_id': 21, 'action': 'turn_left', 'reason': 'done', 'planned_ms': 650, 'elapsed_ms': 650}
+2026-11-30 18:08:33 [hub] INFO event move_end {'result': 'done', 'action': 'turn_left', 'error': None}
+2026-11-30 18:08:33 [hub] INFO event stop {'ok': True}
+2026-11-30 18:09:10 [hub] INFO event sim_change {'detail': '{"reset_pose": true, "front_cm": "auto", "rear_cm": "auto", "pitch": 0, "roll": 0, "wifi": true, "http_fault": null, "selftest": {"bt": true, "usb": true, "tilt": true, "us_front": true, "us_rear": tr'}
+2026-11-30 18:09:53 [camera] INFO Camera connected: http://192.168.1.32:8080/stream.mjpg
+2026-11-30 18:11:53 [camera] WARNING Camera stream dropped: ReadTimeoutError: HTTPConnectionPool(host='192.168.1.32', port=8080): Read timed out.
+2026-11-30 18:12:23 [camera] INFO Camera connected: http://192.168.1.32:8080/stream.mjpg
+2026-11-30 18:14:11 [hub] INFO event face_seen {'name': 'Rinku', 'similarity': 0.623}
+2026-11-30 18:14:14 [camera] WARNING Camera stream dropped: ProtocolError: ("Connection broken: ConnectionResetError(104, 'Connection reset by peer')", ConnectionResetError(104, 'Connection reset by peer'))
+2026-11-30 18:15:15 [camera] INFO Camera connected: http://192.168.1.32:8080/stream.mjpg
+2026-11-30 18:16:05 [hub] INFO event sim_change {'detail': '{"add_box": {"x": 2.3668159303004774, "y": 1.2524984690471257, "size": 0.3}}'}
+2026-11-30 18:16:05 [hub] INFO event move_start {'action': 'forward', 'planned_ms': 4000}
+2026-11-30 18:16:09 [hub] INFO event sim_change {'detail': '{"add_box": {"x": 3.765003051667506, "y": 1.2975900937426688, "size": 0.3}}'}
+2026-11-30 18:16:09 [hub] INFO event move_end {'result': 'done', 'action': 'forward', 'error': None}
+2026-11-30 18:16:09 [hub] INFO event move_end {'esp_id': 25, 't_ms': 1658041, 'move_id': 22, 'action': 'forward', 'reason': 'done', 'planned_ms': 4000, 'elapsed_ms': 4000}
+2026-11-30 18:17:29 [hub] INFO event move_start {'action': 'forward', 'planned_ms': 4000}
+2026-11-30 18:17:31 [hub] INFO event move_end {'esp_id': 26, 't_ms': 1739989, 'move_id': 23, 'action': 'forward', 'reason': 'obstacle', 'planned_ms': 4000, 'elapsed_ms': 2747}
+2026-11-30 18:17:31 [hub] INFO event obstacle {'esp_id': 27, 't_ms': 1739989, 'move_id': 23, 'dir': 'front', 'cm': 19.1}
+2026-11-30 18:17:32 [hub] INFO event move_end {'result': 'obstacle', 'action': 'forward', 'error': None}
+2026-11-30 18:18:30 [hub] INFO event move_start {'action': 'turn_left', 'planned_ms': 650}
+2026-11-30 18:18:30 [hub] INFO event move_end {'esp_id': 28, 't_ms': 1799028, 'move_id': 24, 'action': 'turn_left', 'reason': 'done', 'planned_ms': 650, 'elapsed_ms': 650}
+2026-11-30 18:18:30 [hub] INFO event move_end {'result': 'done', 'action': 'turn_left', 'error': None}
+2026-11-30 18:18:37 [hub] INFO event move_start {'action': 'forward', 'planned_ms': 4000}
+2026-11-30 18:18:37 [hub] INFO event stop {'ok': True}
+2026-11-30 18:18:37 [hub] INFO event move_end {'result': 'stopped', 'action': 'forward', 'error': None}
+2026-11-30 18:18:37 [hub] INFO event move_end {'esp_id': 29, 't_ms': 1805890, 'move_id': 25, 'action': 'forward', 'reason': 'stopped', 'planned_ms': 4000, 'elapsed_ms': 483}
+2026-11-30 18:18:45 [hub] INFO event move_start {'action': 'turn_right', 'planned_ms': 1300}
+2026-11-30 18:18:47 [hub] INFO event move_end {'esp_id': 30, 't_ms': 1815210, 'move_id': 26, 'action': 'turn_right', 'reason': 'done', 'planned_ms': 1300, 'elapsed_ms': 1300}
+2026-11-30 18:18:47 [hub] INFO event move_end {'result': 'done', 'action': 'turn_right', 'error': None}
+2026-11-30 18:18:47 [hub] INFO event stop {'ok': True}
+2026-11-30 18:19:39 [hub] INFO event move_refused {'error': 'obstacle', 'say': "I can't go that way, something is in front of me."}
+2026-11-30 18:19:39 [hub] INFO event move_end {'result': 'refused', 'action': None, 'error': 'obstacle'}
+2026-11-30 18:20:29 [hub] INFO event move_start {'action': 'turn_right', 'planned_ms': 650}
+2026-11-30 18:20:30 [hub] INFO event move_end {'result': 'done', 'action': 'turn_right', 'error': None}
+2026-11-30 18:20:30 [hub] INFO event move_end {'esp_id': 31, 't_ms': 1918087, 'move_id': 27, 'action': 'turn_right', 'reason': 'done', 'planned_ms': 650, 'elapsed_ms': 650}
+2026-11-30 18:20:36 [hub] INFO event move_start {'action': 'forward', 'planned_ms': 8000}
+2026-11-30 18:20:42 [hub] INFO event stop {'ok': True}
+2026-11-30 18:20:42 [hub] INFO event move_end {'esp_id': 32, 't_ms': 1930628, 'move_id': 28, 'action': 'forward', 'reason': 'stopped', 'planned_ms': 8000, 'elapsed_ms': 6423}
+2026-11-30 18:20:42 [hub] INFO event move_end {'result': 'stopped', 'action': 'forward', 'error': None}
+2026-11-30 18:22:23 [camera] WARNING Camera stream dropped: ProtocolError: ("Connection broken: ConnectionResetError(104, 'Connection reset by peer')", ConnectionResetError(104, 'Connection reset by peer'))
+2026-11-30 18:22:40 [hub] INFO event capture {'path': '/home/rinku/max-robo/data/captures/2026-11-30/max_20261130_182223.jpg'}
+2026-11-30 18:24:33 [camera] INFO Camera connected: http://192.168.1.32:8080/stream.mjpg
+2026-11-30 18:24:34 [hub] INFO event face_seen {'name': 'Rinku', 'similarity': 0.602}
+2026-11-30 18:28:13 [camera] WARNING Camera stream dropped: ProtocolError: ("Connection broken: ConnectionResetError(104, 'Connection reset by peer')", ConnectionResetError(104, 'Connection reset by peer'))
+2026-11-30 18:28:24 [hub] INFO event stop {'ok': True}
+2026-11-30 18:28:31 [hub] INFO event stop {'ok': True}
+2026-11-30 18:28:34 [hub] INFO event move_start {'action': 'turn_right', 'planned_ms': 650}
+2026-11-30 18:28:34 [hub] INFO event move_end {'esp_id': 33, 't_ms': 2402880, 'move_id': 29, 'action': 'turn_right', 'reason': 'done', 'planned_ms': 650, 'elapsed_ms': 650}
+2026-11-30 18:28:34 [hub] INFO event move_end {'result': 'done', 'action': 'turn_right', 'error': None}
+2026-11-30 18:28:38 [hub] INFO event stop {'ok': True}
+2026-11-30 18:28:38 [hub] INFO event stop {'ok': True}
+2026-11-30 18:28:51 [esp_link] INFO Serial: opened /dev/pts/1
+2026-11-30 18:28:52 [face_id] INFO Face ID: 1 photo(s) of 1 people loaded
+2026-11-30 18:28:52 [hub] INFO event hub_started {'mode': 'sim'}
+2026-11-30 18:28:52 [hub] INFO event esp_online {'detail': ''}
+2026-11-30 18:28:52 [hub] INFO event boot {'esp_id': 1, 't_ms': 2, 'fw': 'mock-2.0.0'}
+2026-11-30 18:28:52 [hub] INFO event selftest {'esp_id': 2, 't_ms': 2, 'passed': True, 'wifi': True, 'usb': True, 'bt': True, 'us_front': True, 'us_rear': True, 'tilt': True}
+2026-11-30 18:46:10 [hub] INFO event move_start {'action': 'forward', 'planned_ms': 4000}
+2026-11-30 18:46:12 [hub] INFO event stop {'ok': True}
+2026-11-30 18:46:12 [hub] INFO event move_end {'esp_id': 3, 't_ms': 1041112, 'move_id': 1, 'action': 'forward', 'reason': 'stopped', 'planned_ms': 4000, 'elapsed_ms': 1388}
+2026-11-30 18:46:12 [hub] INFO event move_end {'result': 'stopped', 'action': 'forward', 'error': None}
+2026-11-30 18:46:43 [hub] INFO event move_start {'action': 'forward', 'planned_ms': 4000}
+2026-11-30 18:46:47 [hub] INFO event move_end {'esp_id': 4, 't_ms': 1075964, 'move_id': 2, 'action': 'forward', 'reason': 'done', 'planned_ms': 4000, 'elapsed_ms': 4000}
+2026-11-30 18:46:47 [hub] INFO event move_end {'result': 'done', 'action': 'forward', 'error': None}
+2026-11-30 18:47:48 [hub] INFO event move_start {'action': 'forward', 'planned_ms': 4000}
+2026-11-30 18:47:49 [hub] INFO event move_end {'esp_id': 5, 't_ms': 1138128, 'move_id': 3, 'action': 'forward', 'reason': 'obstacle', 'planned_ms': 4000, 'elapsed_ms': 1329}
+2026-11-30 18:47:49 [hub] INFO event obstacle {'esp_id': 6, 't_ms': 1138128, 'move_id': 3, 'dir': 'front', 'cm': 19.7}
+2026-11-30 18:47:49 [hub] INFO event stop {'ok': True}
+2026-11-30 18:47:49 [hub] INFO event move_end {'result': 'obstacle', 'action': 'forward', 'error': None}
+2026-11-30 18:47:49 [hub] INFO event move_start {'action': 'turn_left', 'planned_ms': 650}
+2026-11-30 18:47:50 [hub] INFO event move_end {'esp_id': 7, 't_ms': 1139174, 'move_id': 4, 'action': 'turn_left', 'reason': 'done', 'planned_ms': 650, 'elapsed_ms': 650}
+2026-11-30 18:47:50 [hub] INFO event move_end {'result': 'done', 'action': 'turn_left', 'error': None}
+2026-11-30 18:49:35 [esp_link] INFO Serial: opened /dev/pts/1
+2026-11-30 18:49:36 [face_id] INFO Face ID: 1 photo(s) of 1 people loaded
+2026-11-30 18:49:36 [hub] INFO event hub_started {'mode': 'sim'}
+2026-11-30 18:49:36 [hub] INFO event esp_online {'detail': ''}
+2026-11-30 18:49:36 [hub] INFO event boot {'esp_id': 1, 't_ms': 3, 'fw': 'mock-2.0.0'}
+2026-11-30 18:49:36 [hub] INFO event selftest {'esp_id': 2, 't_ms': 3, 'passed': True, 'wifi': True, 'usb': True, 'bt': True, 'us_front': True, 'us_rear': True, 'tilt': True}
+2026-11-30 18:52:38 [hub] INFO event move_start {'action': 'backward', 'planned_ms': 4000}
+2026-11-30 18:52:42 [hub] INFO event move_end {'esp_id': 3, 't_ms': 187654, 'move_id': 1, 'action': 'backward', 'reason': 'done', 'planned_ms': 4000, 'elapsed_ms': 4000}
+2026-11-30 18:52:42 [hub] INFO event move_end {'result': 'done', 'action': 'backward', 'error': None}
+2026-11-30 18:52:48 [hub] INFO event move_start {'action': 'forward', 'planned_ms': 4000}
+2026-11-30 18:52:49 [hub] INFO event stop {'ok': True}
+2026-11-30 18:52:49 [hub] INFO event move_end {'esp_id': 4, 't_ms': 194113, 'move_id': 2, 'action': 'forward', 'reason': 'stopped', 'planned_ms': 4000, 'elapsed_ms': 456}
+2026-11-30 18:52:49 [hub] INFO event move_end {'result': 'stopped', 'action': 'forward', 'error': None}
+2026-11-30 18:57:05 [hub] INFO event stop {'ok': True}
+2026-11-30 19:00:09 [hub] INFO event move_start {'action': 'forward', 'planned_ms': 4000}
+2026-11-30 19:00:11 [hub] INFO event stop {'ok': True}
+2026-11-30 19:00:11 [hub] INFO event move_end {'esp_id': 5, 't_ms': 636551, 'move_id': 3, 'action': 'forward', 'reason': 'stopped', 'planned_ms': 4000, 'elapsed_ms': 2344}
+2026-11-30 19:00:11 [hub] INFO event move_end {'result': 'stopped', 'action': 'forward', 'error': None}
+2026-11-30 19:07:18 [esp_link] INFO Serial: opened /dev/pts/0
+2026-11-30 19:07:23 [face_id] INFO Face ID: 1 photo(s) of 1 people loaded
+2026-11-30 19:07:23 [hub] INFO event hub_started {'mode': 'sim'}
+2026-11-30 19:07:23 [hub] INFO event esp_online {'detail': ''}
+2026-11-30 19:07:23 [hub] INFO event boot {'esp_id': 1, 't_ms': 4, 'fw': 'mock-2.0.0'}
+2026-11-30 19:07:23 [hub] INFO event selftest {'esp_id': 2, 't_ms': 4, 'passed': True, 'wifi': True, 'usb': True, 'bt': True, 'us_front': True, 'us_rear': True, 'tilt': True}
+2026-11-30 19:17:44 [hub] INFO event move_start {'action': 'forward', 'planned_ms': 4000}
+2026-11-30 19:17:48 [hub] INFO event move_end {'result': 'done', 'action': 'forward', 'error': None}
+2026-11-30 19:17:48 [hub] INFO event move_end {'esp_id': 3, 't_ms': 615284, 'move_id': 1, 'action': 'forward', 'reason': 'done', 'planned_ms': 4000, 'elapsed_ms': 4000}
+2026-11-30 19:19:36 [hub] INFO event move_start {'action': 'turn_right', 'planned_ms': 650}
+2026-11-30 19:19:37 [hub] INFO event stop {'ok': True}
+2026-11-30 19:19:37 [hub] INFO event move_end {'esp_id': 4, 't_ms': 724251, 'move_id': 2, 'action': 'turn_right', 'reason': 'stopped', 'planned_ms': 650, 'elapsed_ms': 164}
+2026-11-30 19:19:37 [hub] INFO event move_end {'result': 'stopped', 'action': 'turn_right', 'error': None}
+2026-11-30 19:21:05 [hub] INFO event move_start {'action': 'turn_left', 'planned_ms': 650}
+2026-11-30 19:21:06 [hub] INFO event stop {'ok': True}
+2026-11-30 19:21:06 [hub] INFO event move_end {'esp_id': 5, 't_ms': 813212, 'move_id': 3, 'action': 'turn_left', 'reason': 'stopped', 'planned_ms': 650, 'elapsed_ms': 266}
+2026-11-30 19:21:06 [hub] INFO event move_end {'result': 'stopped', 'action': 'turn_left', 'error': None}
+2026-11-30 19:21:19 [hub] INFO event move_start {'action': 'forward', 'planned_ms': 4000}
+2026-11-30 19:21:20 [hub] INFO event stop {'ok': True}
+2026-11-30 19:21:20 [hub] INFO event move_end {'esp_id': 6, 't_ms': 827371, 'move_id': 4, 'action': 'forward', 'reason': 'stopped', 'planned_ms': 4000, 'elapsed_ms': 266}
+2026-11-30 19:21:20 [hub] INFO event move_end {'result': 'stopped', 'action': 'forward', 'error': None}
+2026-11-30 19:21:36 [hub] INFO event move_start {'action': 'turn_right', 'planned_ms': 650}
+2026-11-30 19:21:36 [hub] INFO event move_end {'esp_id': 7, 't_ms': 843951, 'move_id': 5, 'action': 'turn_right', 'reason': 'done', 'planned_ms': 650, 'elapsed_ms': 650}
+2026-11-30 19:21:36 [hub] INFO event move_end {'result': 'done', 'action': 'turn_right', 'error': None}
+2026-11-30 19:59:04 [esp_link] INFO Serial: opened /dev/pts/0
+2026-11-30 19:59:10 [face_id] INFO Face ID: 1 photo(s) of 1 people loaded
+2026-11-30 19:59:10 [hub] INFO event hub_started {'mode': 'sim'}
+2026-11-30 19:59:10 [hub] INFO event esp_online {'detail': ''}
+2026-11-30 19:59:11 [hub] INFO event boot {'esp_id': 1, 't_ms': 6, 'fw': 'mock-2.0.0'}
+2026-11-30 19:59:11 [hub] INFO event selftest {'esp_id': 2, 't_ms': 7, 'passed': True, 'wifi': True, 'usb': True, 'bt': True, 'us_front': True, 'us_rear': True, 'tilt': True}
+2026-12-18 20:04:19 [camera] INFO Camera cleanup: removed 341 old capture(s)
+2026-12-18 20:18:51 [hub] INFO event stop {'ok': True}
+2026-12-18 20:19:57 [hub] INFO event move_start {'action': 'forward', 'planned_ms': 4000}
+2026-12-18 20:20:01 [hub] INFO event move_end {'result': 'done', 'action': 'forward', 'error': None}
+2026-12-18 20:20:01 [hub] INFO event move_end {'esp_id': 3, 't_ms': 967376, 'move_id': 1, 'action': 'forward', 'reason': 'done', 'planned_ms': 4000, 'elapsed_ms': 4000}
+2026-12-18 20:22:35 [face_id] INFO Face ID: 1 photo(s) of 1 people loaded
+2026-12-18 20:22:35 [hub] INFO event hub_started {'mode': 'real'}
+2026-12-18 20:22:36 [hub] INFO event ? {'esp_id': 1, 't': 2295, 'name': 'selftest', 'detail': 'pass'}
+2026-12-18 20:22:36 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:23:38 [hub] INFO event move_start {'action': None, 'planned_ms': None}
+2026-12-18 20:23:38 [esp_link] ERROR execute_move crashed - sending stop
+Traceback (most recent call last):
+  File "/home/rinku/max-robo/max_v2/esp_link.py", line 483, in execute_move
+    return self._execute_move(cmd, args, on_start)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rinku/max-robo/max_v2/esp_link.py", line 530, in _execute_move
+    result = self._final_result(move_id)
+  File "/home/rinku/max-robo/max_v2/esp_link.py", line 555, in _final_result
+    if lr.get("move_id") == move_id:
+       ^^^^^^
+AttributeError: 'str' object has no attribute 'get'
+2026-12-18 20:23:39 [hub] INFO event move_end {'result': 'unknown', 'action': None, 'error': 'link_error'}
+2026-12-18 20:23:39 [hub] INFO event stop {'ok': True}
+2026-12-18 20:23:39 [hub] INFO event ? {'esp_id': 2, 't': 1586929, 'name': 'move_end', 'detail': 'forward:stopped'}
+2026-12-18 20:23:44 [hub] INFO event move_start {'action': None, 'planned_ms': None}
+2026-12-18 20:23:45 [esp_link] ERROR execute_move crashed - sending stop
+Traceback (most recent call last):
+  File "/home/rinku/max-robo/max_v2/esp_link.py", line 483, in execute_move
+    return self._execute_move(cmd, args, on_start)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rinku/max-robo/max_v2/esp_link.py", line 530, in _execute_move
+    result = self._final_result(move_id)
+  File "/home/rinku/max-robo/max_v2/esp_link.py", line 555, in _final_result
+    if lr.get("move_id") == move_id:
+       ^^^^^^
+AttributeError: 'str' object has no attribute 'get'
+2026-12-18 20:23:45 [hub] INFO event move_end {'result': 'unknown', 'action': None, 'error': 'link_error'}
+2026-12-18 20:23:45 [hub] INFO event ? {'esp_id': 3, 't': 1593307, 'name': 'move_end', 'detail': 'forward:stopped'}
+2026-12-18 20:23:46 [hub] INFO event stop {'ok': True}
+2026-12-18 20:24:07 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:24:08 [esp_link] WARNING ESP32 link: 3 HTTP failures - switching to USB serial
+2026-12-18 20:24:08 [esp_link] WARNING ESP32 link: HTTP works again - back to HTTP
+2026-12-18 20:24:08 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:25:07 [esp_link] WARNING ESP32 link: 3 HTTP failures - switching to USB serial
+2026-12-18 20:25:08 [esp_link] WARNING ESP32 link: HTTP works again - back to HTTP
+2026-12-18 20:25:37 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:25:38 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:25:49 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:25:50 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:26:08 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:26:09 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:26:11 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:26:12 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:27:05 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:27:06 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:27:08 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:27:10 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:27:21 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:27:21 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:28:09 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:28:09 [esp_link] WARNING ESP32 link: 3 HTTP failures - switching to USB serial
+2026-12-18 20:28:10 [esp_link] WARNING ESP32 link: HTTP works again - back to HTTP
+2026-12-18 20:28:11 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:28:18 [hub] INFO event move_refused {'error': 'unreachable', 'say': "Sorry, I can't reach my motors right now."}
+2026-12-18 20:28:18 [hub] INFO event move_end {'result': 'refused', 'action': None, 'error': 'unreachable'}
+2026-12-18 20:28:27 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:28:28 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:29:05 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:29:06 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:29:09 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:29:10 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:30:09 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:30:10 [esp_link] WARNING ESP32 link: 3 HTTP failures - switching to USB serial
+2026-12-18 20:30:11 [esp_link] WARNING ESP32 link: HTTP works again - back to HTTP
+2026-12-18 20:30:12 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:30:56 [face_id] INFO Face ID: 1 photo(s) of 1 people loaded
+2026-12-18 20:30:56 [hub] INFO event hub_started {'mode': 'real'}
+2026-12-18 20:30:57 [hub] INFO event ? {'esp_id': 1, 't': 2295, 'name': 'selftest', 'detail': 'pass'}
+2026-12-18 20:30:57 [hub] INFO event ? {'esp_id': 2, 't': 1586929, 'name': 'move_end', 'detail': 'forward:stopped'}
+2026-12-18 20:30:57 [hub] INFO event ? {'esp_id': 3, 't': 1593307, 'name': 'move_end', 'detail': 'forward:stopped'}
+2026-12-18 20:30:57 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:31:31 [hub] INFO event move_start {'action': None, 'planned_ms': None}
+2026-12-18 20:31:31 [esp_link] WARNING ESP32 move reply has no planned_ms - estimating 1200 ms
+2026-12-18 20:31:32 [hub] INFO event ? {'esp_id': 4, 't': 2060327, 'name': 'move_end', 'detail': 'forward:done'}
+2026-12-18 20:31:33 [hub] INFO event move_end {'result': 'done', 'action': None, 'error': None}
+2026-12-18 20:31:36 [hub] INFO event move_start {'action': None, 'planned_ms': None}
+2026-12-18 20:31:36 [esp_link] WARNING ESP32 move reply has no planned_ms - estimating 1200 ms
+2026-12-18 20:31:38 [hub] INFO event ? {'esp_id': 5, 't': 2065556, 'name': 'move_end', 'detail': 'backward:done'}
+2026-12-18 20:31:38 [hub] INFO event move_end {'result': 'done', 'action': None, 'error': None}
+2026-12-18 20:31:41 [hub] INFO event move_start {'action': None, 'planned_ms': None}
+2026-12-18 20:31:41 [esp_link] WARNING ESP32 turn reply has no planned_ms - estimating 650 ms
+2026-12-18 20:31:42 [hub] INFO event ? {'esp_id': 6, 't': 2069956, 'name': 'move_end', 'detail': 'turn_left:done'}
+2026-12-18 20:31:42 [hub] INFO event move_end {'result': 'done', 'action': None, 'error': None}
+2026-12-18 20:31:46 [hub] INFO event move_start {'action': None, 'planned_ms': None}
+2026-12-18 20:31:46 [esp_link] WARNING ESP32 turn reply has no planned_ms - estimating 650 ms
+2026-12-18 20:31:46 [hub] INFO event ? {'esp_id': 7, 't': 2074424, 'name': 'move_end', 'detail': 'turn_right:done'}
+2026-12-18 20:31:47 [hub] INFO event move_end {'result': 'done', 'action': None, 'error': None}
+2026-12-18 20:31:51 [hub] INFO event stop {'ok': True}
+2026-12-18 20:32:10 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:32:11 [esp_link] WARNING ESP32 link: 3 HTTP failures - switching to USB serial
+2026-12-18 20:32:12 [esp_link] WARNING ESP32 link: HTTP works again - back to HTTP
+2026-12-18 20:32:12 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:32:52 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:32:53 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:32:54 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:32:55 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:33:11 [esp_link] WARNING ESP32 link: 3 HTTP failures - switching to USB serial
+2026-12-18 20:33:11 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:33:13 [esp_link] WARNING ESP32 link: HTTP works again - back to HTTP
+2026-12-18 20:33:13 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:34:12 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:34:12 [esp_link] WARNING ESP32 link: 3 HTTP failures - switching to USB serial
+2026-12-18 20:34:13 [esp_link] WARNING ESP32 link: HTTP works again - back to HTTP
+2026-12-18 20:34:13 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:35:02 [hub] INFO event stop {'ok': True}
+2026-12-18 20:35:13 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:35:14 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:35:19 [esp_link] WARNING ESP32 link: 3 HTTP failures - switching to USB serial
+2026-12-18 20:35:19 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:35:19 [esp_link] WARNING ESP32 link: HTTP works again - back to HTTP
+2026-12-18 20:35:19 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:35:56 [hub] INFO event move_start {'action': None, 'planned_ms': None}
+2026-12-18 20:35:56 [esp_link] WARNING ESP32 move reply has no planned_ms - estimating 4000 ms
+2026-12-18 20:36:01 [hub] INFO event move_end {'result': 'done', 'action': None, 'error': None}
+2026-12-18 20:36:01 [hub] INFO event ? {'esp_id': 8, 't': 2328129, 'name': 'move_end', 'detail': 'forward:done'}
+2026-12-18 20:36:13 [esp_link] WARNING ESP32 link: 3 HTTP failures - switching to USB serial
+2026-12-18 20:36:13 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:36:14 [esp_link] WARNING ESP32 link: HTTP works again - back to HTTP
+2026-12-18 20:36:16 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:36:24 [hub] INFO event move_start {'action': None, 'planned_ms': None}
+2026-12-18 20:36:24 [esp_link] WARNING ESP32 move reply has no planned_ms - estimating 4000 ms
+2026-12-18 20:36:28 [hub] INFO event ? {'esp_id': 9, 't': 2356115, 'name': 'move_end', 'detail': 'backward:done'}
+2026-12-18 20:36:29 [hub] INFO event move_end {'result': 'done', 'action': None, 'error': None}
+2026-12-18 20:36:59 [hub] INFO event move_start {'action': None, 'planned_ms': None}
+2026-12-18 20:36:59 [esp_link] WARNING ESP32 move reply has no planned_ms - estimating 4000 ms
+2026-12-18 20:37:04 [hub] INFO event ? {'esp_id': 10, 't': 2391628, 'name': 'move_end', 'detail': 'forward:done'}
+2026-12-18 20:37:04 [hub] INFO event move_end {'result': 'done', 'action': None, 'error': None}
+2026-12-18 20:37:08 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:37:09 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:37:13 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:37:15 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:37:50 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:37:51 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:38:13 [esp_link] WARNING ESP32 link: 3 HTTP failures - switching to USB serial
+2026-12-18 20:38:14 [hub] INFO event esp_offline {'detail': 'no reply over serial or http'}
+2026-12-18 20:38:14 [esp_link] WARNING ESP32 link: HTTP works again - back to HTTP
+2026-12-18 20:38:15 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:38:24 [hub] INFO event move_start {'action': None, 'planned_ms': None}
+2026-12-18 20:38:24 [esp_link] WARNING ESP32 turn reply has no planned_ms - estimating 1300 ms
+2026-12-18 20:38:26 [hub] INFO event ? {'esp_id': 11, 't': 2473429, 'name': 'move_end', 'detail': 'turn_left:done'}
+2026-12-18 20:38:26 [hub] INFO event move_end {'result': 'done', 'action': None, 'error': None}
+2026-12-18 20:38:53 [hub] INFO event move_start {'action': None, 'planned_ms': None}
+2026-12-18 20:38:53 [esp_link] WARNING ESP32 move reply has no planned_ms - estimating 4000 ms
+2026-12-18 20:38:53 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:38:54 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:38:55 [hub] INFO event move_end {'result': 'unknown', 'action': None, 'error': None}
+2026-12-18 20:38:57 [hub] INFO event ? {'esp_id': 12, 't': 2504913, 'name': 'move_end', 'detail': 'backward:done'}
+2026-12-18 20:39:13 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:39:15 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:39:17 [hub] INFO event move_start {'action': None, 'planned_ms': None}
+2026-12-18 20:39:17 [esp_link] WARNING ESP32 move reply has no planned_ms - estimating 4000 ms
+2026-12-18 20:39:21 [hub] INFO event ? {'esp_id': 13, 't': 2529402, 'name': 'move_end', 'detail': 'backward:done'}
+2026-12-18 20:39:21 [hub] INFO event move_end {'result': 'done', 'action': None, 'error': None}
+2026-12-18 20:39:27 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:39:28 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:39:50 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:39:51 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:40:05 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:40:06 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:40:10 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:40:11 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:40:15 [esp_link] WARNING ESP32 link: 3 HTTP failures - switching to USB serial
+2026-12-18 20:40:16 [esp_link] WARNING ESP32 link: HTTP works again - back to HTTP
+2026-12-18 20:40:58 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:40:59 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:41:15 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:41:16 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:42:02 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:42:03 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:42:12 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:42:13 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:42:16 [esp_link] WARNING ESP32 link: 3 HTTP failures - switching to USB serial
+2026-12-18 20:42:16 [esp_link] WARNING ESP32 link: HTTP works again - back to HTTP
+2026-12-18 20:42:31 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:42:32 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:43:16 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:43:17 [esp_link] WARNING ESP32 link: 3 HTTP failures - switching to USB serial
+2026-12-18 20:43:17 [esp_link] WARNING ESP32 link: HTTP works again - back to HTTP
+2026-12-18 20:43:17 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:43:49 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:43:50 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:44:17 [esp_link] WARNING ESP32 link: 3 HTTP failures - switching to USB serial
+2026-12-18 20:44:17 [esp_link] WARNING ESP32 link: HTTP works again - back to HTTP
+2026-12-18 20:44:45 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:44:47 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:45:07 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:45:09 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:45:18 [esp_link] WARNING ESP32 link: 3 HTTP failures - switching to USB serial
+2026-12-18 20:45:18 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:45:20 [esp_link] WARNING ESP32 link: HTTP works again - back to HTTP
+2026-12-18 20:45:20 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:45:43 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:45:44 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:45:48 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:45:50 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:46:18 [esp_link] WARNING ESP32 link: 3 HTTP failures - switching to USB serial
+2026-12-18 20:46:18 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:46:18 [esp_link] WARNING ESP32 link: HTTP works again - back to HTTP
+2026-12-18 20:46:21 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:47:13 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:47:14 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:47:18 [esp_link] WARNING ESP32 link: 3 HTTP failures - switching to USB serial
+2026-12-18 20:47:18 [esp_link] WARNING ESP32 link: HTTP works again - back to HTTP
+2026-12-18 20:47:22 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:47:23 [esp_link] WARNING ESP32 link: 3 HTTP failures - switching to USB serial
+2026-12-18 20:47:25 [esp_link] WARNING ESP32 link: HTTP works again - back to HTTP
+2026-12-18 20:47:27 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:47:53 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:47:54 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:48:11 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:48:12 [hub] INFO event esp_online {'detail': ''}
+2026-12-18 20:48:19 [esp_link] WARNING ESP32 link: 3 HTTP failures - switching to USB serial
+2026-12-18 20:48:19 [esp_link] WARNING ESP32 link: HTTP works again - back to HTTP
+2026-12-18 20:48:20 [hub] INFO event esp_offline {'detail': 'no reply over http or serial'}
+2026-12-18 20:48:20 [hub] INFO event esp_online {'detail': ''}

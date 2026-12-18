@@ -1,0 +1,21 @@
+# MAX ROBO voice assistant. Runs as a USER service so it can use the
+# Bluetooth speaker through PipeWire (system services can't reach it).
+[Unit]
+Description=MAX ROBO voice assistant
+After=max-robo-hub.service pipewire.service wireplumber.service
+Wants=max-robo-hub.service
+
+[Service]
+WorkingDirectory=%h/max-robo
+# give the hub and the Bluetooth speaker a moment after boot
+ExecStartPre=/bin/sleep 8
+# reconnect the JBL and make it the default speaker (never blocks the start)
+ExecStartPre=-%h/max-robo/systemd/connect_speaker.sh
+ExecStart=%h/max-robo/.venv/bin/python max_v2/voice_loop.py
+Environment=PYTHONUNBUFFERED=1
+# saying "goodbye" exits cleanly and stays stopped; crashes restart
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
